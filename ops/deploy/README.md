@@ -33,3 +33,11 @@ Credential 누락이나 전송 오류는 Jenkins 로그에서 확인할 수 있�
 이메일 인증을 공개하기 전에 운영 DB의 V001 적용을 확인하고, 배포 버전에 포함된
 인증 마이그레이션을 순서대로 적용한다. Nginx는 외부 Forwarded 헤더를 제거하고
 X-Forwarded-For를 연결의 원격 IP로 덮어써야 이메일 요청의 IP 한도를 보호할 수 있다.
+
+## iOS 앱 버전 설정
+
+서버의 `/etc/kiikick/kiikick.env`에 `KIIKICK_IOS_LATEST_VERSION=1.10.2`처럼
+App Store에서 설치 가능한 최신 출시 버전을 설정한다. Docker 배포 시 환경변수를
+전달하도록 서버에 설치된 배포 도우미도 이 저장소의 변경본으로 갱신한다.
+설정은 컨테이너를 다시 만들 때 반영된다. 변수를 생략하거나 비워 두면
+[앱 버전 확인 API](../../docs/api/app-version.md)가 강제 업데이트를 요구하지 않는다.

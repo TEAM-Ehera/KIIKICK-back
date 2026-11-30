@@ -234,7 +234,7 @@ Authorization: Bearer <accessToken>
 
 | 이름 | 쉬운 설명 | 언제 필요한가 |
 | --- | --- | --- |
-| Authorization | 로그인한 사용자 확인 | 공개 인증 API 외 모든 요청 |
+| Authorization | 로그인한 사용자 확인 | 앱 버전 확인 및 공개 인증 API 외 모든 요청 |
 | Content-Type | 본문이 JSON임을 표시 | JSON 본문을 보내는 요청 |
 | Idempotency-Key | 같은 저장 요청의 재전송을 식별하는 UUID | 토큰 교환/갱신 외 변경 API |
 | If-Match | 내가 읽었던 경기 버전 | 현재 초안의 기존 경기·쿼터 변경. 상세별 예외 확인 |
@@ -244,7 +244,7 @@ Authorization: Bearer <accessToken>
 
 ### 5-3. 응답과 오류
 
-성공은 `{data, meta}`, 오류는 `{error, meta}`다. 204는 응답 본문이 없다. iOS가 성공 응답을 기존 DTO 최상위에서 바로 읽는다면 공통 응답 래퍼를 추가해야 한다. 목록의 다음 페이지 정보는 meta.pagination에 있다.
+성공은 `{data, meta}`, 오류는 `{error, meta}`다. 204는 응답 본문이 없다. iOS가 성공 응답을 기존 DTO 최상위에서 바로 읽는다면 공통 응답 래퍼를 추가해야 한다. 목록의 다음 페이지 정보는 meta.pagination에 있다. [앱 버전 확인](api/app-version.md)의 응답은 해당 상세 계약을 따른다.
 
 | 상태 코드 | 뜻 | iOS 대응 |
 | --- | --- | --- |
@@ -277,6 +277,12 @@ Authorization: Bearer <accessToken>
 
 
 총 **69개 경로/Method 계약**이다. 구현 예정 계약과 명령 동기화의 지원 범위 검토 초안도 포함한다. 각 행의 구현 상태와 성공 응답은 아래 상세 문서와 함께 읽는다.
+
+### 앱 버전
+
+| ID | 기능 | Method | 경로 | 성공 |
+| --- | --- | --- | --- | --- |
+| [APP-01](api/app-version.md#app-01) | iOS 앱 버전 확인 및 강제 업데이트 여부 조회 | `GET` | `/app/version` | 200 |
 
 ### [인증·온보딩·마이페이지](api/auth.md)
 

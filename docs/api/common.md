@@ -7,7 +7,7 @@ v0.4 설계 계약이다. 사용자 확정 사항은 개인 경기, 쿼터별 �
 ## 전송·식별자·시간
 
 - 기준 경로 `/api/v1`, HTTPS, JSON. 외부 ID는 UUID 문자열, 내부 UUID는 BINARY(16).
-- 공개 인증 API를 제외하고 Bearer 인증이 필수다. userId/ownerId는 인증 사용자에서 결정하고 요청으로 소유권을 바꾸지 않는다.
+- [앱 버전 확인](app-version.md) 및 공개 인증 API를 제외하고 Bearer 인증이 필수다. userId/ownerId는 인증 사용자에서 결정하고 요청으로 소유권을 바꾸지 않는다.
 - 서비스 기준 시간대는 **Asia/Seoul**이다. 일반 API의 요청·응답 날짜는 `2026-11-02T10:00:00+09:00`처럼 오프셋이 포함된 RFC 3339 문자열이다. 앱 화면과 날짜별 통계도 서울 기준이다. 시간대 없는 문자열은 사용하지 않는다.
 - DB 내부는 UTC DATETIME(6) 저장을 유지한다. API 입력을 UTC로 정규화하고 출력 시 서울 시각으로 변환한다. 서비스 시간대와 DB 내부 저장 기준은 구별한다.
 - Auth(#61·#72·#73) 날짜와 공통 성공·오류 메타는 기존 합의에 따라 Asia/Seoul의 `+09:00` 오프셋을 포함한다. DB UTC DATETIME(6), Service의 Instant 계산은 유지하고 응답 경계에서만 변환한다. 수동 9시간 가산과 JVM 기본 시간대 해석은 사용하지 않는다. 일별 통계 정책은 변경하지 않는다.
@@ -40,7 +40,7 @@ Spring Security를 사용하는 경우 컨트롤러에서 `@AuthenticationPrinci
 
 ## 응답·목록
 
-성공은 `{data, meta:{requestId,serverTime}}`, 오류는 `{error,meta}`다. 204에는 본문이 없다. 목록의 data는 배열이며 meta.pagination에 nextCursor와 hasNext가 있다. 빈 목록은 []다.
+성공은 `{data, meta:{requestId,serverTime}}`, 오류는 `{error,meta}`다. 204에는 본문이 없다. 목록의 data는 배열이며 meta.pagination에 nextCursor와 hasNext가 있다. 빈 목록은 []다. [앱 버전 확인](app-version.md)의 응답은 해당 상세 계약을 따른다.
 
 기본 limit=20, 허용 1~100은 기술 초안이다. cursor는 불투명하며 사용자·필터·정렬에 귀속된다. 동일 정렬값은 id 또는 sampleSeq로 구분한다. 원본 변경으로 페이지의 읽기 버전이 바뀌면 409 CURSOR_SNAPSHOT_CHANGED를 반환하는 안이다. 원본 샘플은 sampleSeq 오름차순이다. 임의의 시각 정렬로 원본 순서를 바꾸지 않는다.
 
@@ -49,7 +49,8 @@ Spring Security를 사용하는 경우 컨트롤러에서 `@AuthenticationPrinci
 | 요청 | Authorization | Idempotency-Key | If-Match |
 | --- | --- | --- | --- |
 | 로그인/갱신 | 인증 문서 기준 | 없음 | 없음 |
-| GET | 필수 | 없음 | 없음 |
+| 앱 버전 확인 | 없음 | 없음 | 없음 |
+| 보호 리소스 GET | 필수 | 없음 | 없음 |
 | 프로필·친구·댓글 작성 및 본인 삭제·알림·기기·경기장 변경 / 경기 생성 | 필수 | 필수 | 없음 |
 | 기존 경기·쿼터·개인 기록·포지션·운동 업로드·요약 설정/재계산 | 필수 | 필수 | 부모 경기 최신 ETag 필수 |
 | 댓글 신고 접수 / 관리자 신고 처리 | 필수 | 없음 | 없음 |

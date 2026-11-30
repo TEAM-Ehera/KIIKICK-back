@@ -41,6 +41,9 @@ management:
         include: health,info
 
 kiikick:
+  app:
+    ios:
+      latest-version: ${KIIKICK_IOS_LATEST_VERSION:}
   auth:
     access-token:
       secret-base64: ${AUTH_ACCESS_TOKEN_SECRET_BASE64}
